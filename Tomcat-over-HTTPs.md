@@ -9,9 +9,8 @@ sudo apt-get install oracle-java7-set-default
 * Install tomcat apr:
 ```
 wget hthttp://apache.rediris.es//apr/apr-<VERSION>.tar.gz
-tar zxvf apr-<VERSION>.tar.gz
-rm apr-<VERSION>.tar.gz
-cd apr-<VERSION> *
+tar -zxvf apr-<VERSION>.tar.gz
+cd apr-<VERSION>
 sudo ./configure
 sudo make
 sudo make install
@@ -21,7 +20,7 @@ export LD_LIBRARY_PATH='$LD_LIBRARY_PATH:/usr/local/apr/lib'
 * Install tomcat tomcat-native: (included in CATALINA_HOME/bin/tomcat-native.tar.gz)
 ```
 cd $CATALINA_HOME/bin
-tar zxvf tomcat-native.tar.gz
+tar -zxvf tomcat-native.tar.gz
 cd tomcat-native-<VERSION>-src/jni/native
 sudo ./configure --with-apr=/usr/local/apr --with-java-home=$JAVA_HOME
 sudo make
