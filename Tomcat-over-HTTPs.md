@@ -8,7 +8,7 @@ sudo apt-get install oracle-java7-set-default
 
 * Install tomcat apr:
 ```
-wget hthttp://apache.rediris.es//apr/apr-<VERSION>.tar.gz
+wget http://apache.rediris.es//apr/apr-<VERSION>.tar.gz
 tar -zxvf apr-<VERSION>.tar.gz
 cd apr-<VERSION>
 sudo ./configure
