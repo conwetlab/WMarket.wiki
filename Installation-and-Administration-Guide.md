@@ -50,9 +50,9 @@ $ sudo ./install.sh
 
 **Note:** If you use this script you can skip the configuration section; however, it is highly recommended to read it in order to understand the different configuration parameters.
 
-During the execution of the script you will be prompted several times in order to retrieve some information. Concretely:
+During the execution of the script you will be prompted several times in order to retrieve some information. Specifically:
 
-* During the installation of MySQL: in Debian/Ubuntu systems the MySQL installer automatically ask a password for the creation of the root user. In CentOS systems the script calls the MySQL configuration command in order to create this password. In a CentOS system you will see something similar to the following:
+* When MySQL is being installed: in Debian/Ubuntu systems the MySQL installer automatically ask a password for the creation of the root user. In CentOS systems the script calls the MySQL configuration command in order to create this password. In a CentOS system you will see something similar to the following:
 
 ```
 NOTE: RUNNING ALL PARTS OF THIS SCRIPT IS RECOMMENDED FOR ALL MySQL
@@ -118,10 +118,10 @@ installation should now be secure.
 Thanks for using MySQL!
 ```
 
-* When creating the *WMarket* database: the provided script creates a database for the Marketplace called *marketplace*, to perform this action this script needs MySQL credentials with administrative permission. During this step you will see the following lines:
+* When the database is being created: the script creates a database called *marketplace*. To perfom this action, the script needs MySQL credentials with administrative permission. For this reason, you will see the following lines:
 
 ```
-'marketplace' database is going to be created, Please introduce your mysql user and password with administration permissions (i.e root user).
+'marketplace' database is going to be created. Please introduce your mysql user and password with administration permissions (i.e root user).
 > User: root
 > Password: *******
 ```
@@ -133,7 +133,7 @@ This script will directly configure some preferences with default values (see th
 * A directory for indexes is created and configured in `/opt/marketindex/`
 * The Marketplace is deployed in Tomcat as `WMarket`
 
-### Manually installing the Marketplace
+### Manually installing WMarket
 
 #### Ubuntu/Debian
 
@@ -167,18 +167,20 @@ WMarket uses an internal database named `marketplace` that need to be created in
 In Ubuntu:
 
 ```
-# service mysql start
-# mysqladmin -u root -p[MYSQL_ROOT_PWD] create marketplace
+service mysql start
+mysqladmin -u root -p"[MYSQL_ROOT_PWD]" create marketplace
 ```
 
 In CentOS/RedHat:
 
 ``` 
-# service mysqld start
-# mysqladmin -u root -p[MYSQL_ROOT_PWD] create marketplace
+service mysqld start
+mysqladmin -u root -p"[MYSQL_ROOT_PWD]" create marketplace
 ```
 
 ### WMarket Configuration
+
+Before deploying the provider JAR into your Application Server, you must configure some parameters.
 
 #### Database
 
