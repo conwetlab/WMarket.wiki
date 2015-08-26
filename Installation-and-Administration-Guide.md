@@ -187,7 +187,7 @@ WMarket uses an internal database named `marketplace` that need to be created in
 #### Ubuntu/Debian:
 
 ```
-service mysql start
+sudo service mysql start
 mysqladmin -u root -p[MYSQL_ROOT_PWD] create marketplace
 ```
 
