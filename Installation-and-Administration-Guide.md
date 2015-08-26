@@ -150,8 +150,14 @@ apt-get install tomcat7 tomcat7-docs tomcat7-admin
 In a CentOS/RedHat system, all the required dependencies can be installed using *yum*:
 
 ```
-sudo yum -y install mysql-server mysql php-mysql
+# Install MySQL
+sudo rpm -Uvh http://dev.mysql.com/get/mysql-community-release-el7-5.noarch.rpm
+sudo yum -y install mysql-community-server
+
+# Install Java
 sudo yum -y install java-1.7.0-openjdk-devel
+
+# Install Tomcat 7
 sudo yum -y install tomcat tomcat-webapps tomcat-admin-webapps
 ```
 
@@ -174,7 +180,7 @@ mysqladmin -u root -p"[MYSQL_ROOT_PWD]" create marketplace
 In CentOS/RedHat:
 
 ``` 
-service mysqld start
+sudo /usr/bin/systemctl start mysqld
 mysqladmin -u root -p"[MYSQL_ROOT_PWD]" create marketplace
 ```
 
