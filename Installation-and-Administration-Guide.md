@@ -58,19 +58,20 @@ During the execution of the script you will be prompted several times in order t
 NOTE: RUNNING ALL PARTS OF THIS SCRIPT IS RECOMMENDED FOR ALL MySQL
       SERVERS IN PRODUCTION USE!  PLEASE READ EACH STEP CAREFULLY!
 
-
 In order to log into MySQL to secure it, we'll need the current
 password for the root user.  If you've just installed MySQL, and
 you haven't set the root password yet, the password will be blank,
 so you should just press enter here.
 
-Enter current password for root (enter for none):
+Enter current password for root (enter for none): 
+ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
+Enter current password for root (enter for none): 
 OK, successfully used password, moving on...
 
 Setting the root password ensures that nobody can log into the MySQL
 root user without the proper authorisation.
 
-Set root password? [Y/n] Y
+Set root password? [Y/n] y  
 New password: 
 Re-enter new password: 
 Password updated successfully!
@@ -84,31 +85,32 @@ them.  This is intended only for testing, and to make the installation
 go a bit smoother.  You should remove them before moving into a
 production environment.
 
-Remove anonymous users? [Y/n] Y
+Remove anonymous users? [Y/n] y
  ... Success!
 
 Normally, root should only be allowed to connect from 'localhost'.  This
 ensures that someone cannot guess at the root password from the network.
 
-Disallow root login remotely? [Y/n] Y
+Disallow root login remotely? [Y/n] y
  ... Success!
 
 By default, MySQL comes with a database named 'test' that anyone can
 access.  This is also intended only for testing, and should be removed
 before moving into a production environment.
 
-Remove test database and access to it? [Y/n] Y
+Remove test database and access to it? [Y/n] y
  - Dropping test database...
- ... Success!
+ERROR 1008 (HY000) at line 1: Can't drop database 'test'; database doesn't exist
+ ... Failed!  Not critical, keep moving...
  - Removing privileges on test database...
  ... Success!
 
 Reloading the privilege tables will ensure that all changes made so far
 will take effect immediately.
 
-Reload privilege tables now? [Y/n] Y
+Reload privilege tables now? [Y/n] y
+ ... Success!
 
-Cleaning up...
 
 
 
@@ -116,6 +118,9 @@ All done!  If you've completed all of the above steps, your MySQL
 installation should now be secure.
 
 Thanks for using MySQL!
+
+
+Cleaning up...
 ```
 
 * When the database is being created: the script creates a database called *marketplace*. To perfom this action, the script needs MySQL credentials with administrative permission. For this reason, you will see the following lines:
