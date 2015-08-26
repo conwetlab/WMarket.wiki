@@ -152,7 +152,7 @@ In a CentOS/RedHat system, all the required dependencies can be installed using 
 ```
 yum -y install mysql-server mysql php-mysql
 yum -y install java-1.7.0-openjdk-devel
-yum -y install tomcat7 tomcat7-webapps tomcat7-admin-webapps
+yum -y install tomcat tomcat-webapps tomcat-admin-webapps
 ```
 
 Configuration
