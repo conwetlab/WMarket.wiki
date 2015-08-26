@@ -150,9 +150,9 @@ apt-get install tomcat7 tomcat7-docs tomcat7-admin
 In a CentOS/RedHat system, all the required dependencies can be installed using *yum*:
 
 ```
-yum -y install mysql-server mysql php-mysql
-yum -y install java-1.7.0-openjdk-devel
-yum -y install tomcat tomcat-webapps tomcat-admin-webapps
+sudo yum -y install mysql-server mysql php-mysql
+sudo yum -y install java-1.7.0-openjdk-devel
+sudo yum -y install tomcat tomcat-webapps tomcat-admin-webapps
 ```
 
 Configuration
@@ -222,7 +222,16 @@ oauth2.providerRole=offerings_provider
 
 ### WMarket Deployment
 
-WMarket can now be installed by copying the WAR file into the `webapp` folder of Apache Tomcat. To install it on other Java Application Servers (e.g. JBoss), please refer to their specific application server guidelines.
+WMarket can now be installed by copying the WAR file into the `webapps` folder of Apache Tomcat. To install it on other Java Application Servers (e.g. JBoss), please refer to their specific application server guidelines.
+
+Once that you have copied the WAR file into the `webapps` folder, you can start Tomcat. The way to do it depends on your operative system.
+
+In CentOS/Redhat:
+
+```
+sudo systemctl start tomcat
+sudo systemctl enable tomcat
+```
 
 Sanity check procedures
 =======================
