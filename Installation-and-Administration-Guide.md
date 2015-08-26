@@ -134,10 +134,10 @@ Cleaning up...
 
 ```
 > Do you want to use OAuth2 to authenticate users? (Y/n): Y
->> OAuth2 Server: https://account.lab.fiware.org
->> OAuth2 Key: 7fb34596c9c24b1a949e275ee70a7fcd
->> OAuth2 Secret: 0fb9d2e87d3f4a9b84b8421e101571a3
->> WMarket External IP: 130.206.122.47
+>> OAuth2 Server: [FIWARE_IDM_URL]
+>> OAuth2 Key: [OAUTH2_KEY]
+>> OAuth2 Secret: [OAUTH2_SECRET]
+>> WMarket External IP: [MACHINE_IP]
 ```
 
 This script will directly configure some preferences with default values (see the *Configuration* section for more info of the described preferences). Concretely:
@@ -184,14 +184,14 @@ This section explains how to create the Marketplace database and how to configur
 
 WMarket uses an internal database named `marketplace` that need to be created in MySQL. To create it you need to have administrator permissions in MySQL. This usually means that you have to use the MySQL root user with the password you chose during the installation process.
 
-In Ubuntu:
+#### Ubuntu/Debian:
 
 ```
 service mysql start
 mysqladmin -u root -p[MYSQL_ROOT_PWD] create marketplace
 ```
 
-In CentOS/RedHat:
+#### CentOS/RedHat:
 
 ``` 
 sudo systemctl start mysqld
@@ -219,18 +219,20 @@ WMarket uses a index files to provide better search results. These files must me
 
 #### OAuth2
 
-WMarket uses a local authentication system by default. However, the software is ready to work with the FIWARE Identity Manager. The first thing that you have to do is to create a new application in the FIWARE IdM. To do so, go to [https://account.lab.fiware.org/idm/myApplications/create/](https://account.lab.fiware.org/idm/myApplications/create/) and complete all the required fields:
+WMarket uses a local authentication system by default. However, the software is ready to work with the FIWARE Identity Manager. 
 
-* Name: _You can choose any name_
-* Description: _You can write any description_
-* URL: `http://[WMARKET_HOST]:[WMARKET_PORT]`
-* Callback URL: `http://[WMARKET_HOST]:[WMARKET_PORT]/WMarket/callback?client_name=FIWAREClient`
-* Roles: In order to allow some users to create stores and descriptions with the user interface, you must create a new role. You can choose any name.
+The first thing that you have to do is to create a new application in the FIWARE IdM. To do so, go to [https://account.lab.fiware.org/idm/myApplications/create/](https://account.lab.fiware.org/idm/myApplications/create/) and complete all the required fields:
+
+* **Name**: _You can choose any name_
+* **Description**: _You can write any description_
+* **URL**: `http://[WMARKET_HOST]:[WMARKET_PORT]`
+* **Callback URL**: `http://[WMARKET_HOST]:[WMARKET_PORT]/WMarket/callback?client_name=FIWAREClient`
+* **Roles**: In order to allow some users to create stores and descriptions with the user interface, you must create a new role. You can choose any name.
 
 Once that you have created the application in the FIWARE IdM, you must edit the following configuration files:
 
-1. Edit the file `WMarket.war/WEB-INF/classes/spring/config/BeanLocations.xml` and replace `<import resource="security.xml" />` by `<import resource="securityOAuth2.xml" />`.
-2. Edit the file `WMarket.war/WEB-INF/classes/properties/marketplace.properties` and set up your OAuth2 credentials. You can use the following template:
+1. `WMarket.war/WEB-INF/classes/spring/config/BeanLocations.xml`: replace `<import resource="security.xml" />` by `<import resource="securityOAuth2.xml" />`.
+2. `WMarket.war/WEB-INF/classes/properties/marketplace.properties`:  set up your OAuth2 preferences as can be seen in the following template:
 
 ```
 # OAuth2
@@ -252,13 +254,13 @@ If you have installed Tomcat using the package manager, the `webapps` folder sho
 
 Once that you have copied the WAR file into the `webapps` folder, you can start Tomcat. The way to do it depends on your operative system.
 
-In Ubuntu/Debian:
+#### Ubuntu/Debian:
 
 ```
 sudo service tomcat7 start
 ```
 
-In CentOS/Redhat:
+#### CentOS/Redhat:
 
 ```
 sudo systemctl start tomcat
