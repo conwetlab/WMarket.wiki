@@ -53,7 +53,7 @@ $ sudo ./install.sh
 
 During the execution of the script you will be prompted several times in order to retrieve some information. Specifically:
 
-* When MySQL is being installed: in Debian/Ubuntu systems the MySQL installer automatically ask a password for the creation of the root user. In CentOS systems the script calls the MySQL configuration command in order to create this password so a message similar to the following one will be shown:
+* **Database Installation**: in Debian/Ubuntu systems the MySQL installer automatically ask a password for the creation of the root user. In CentOS systems the script calls the MySQL configuration command in order to create this password so a message similar to the following one will be shown:
 
 ```
 NOTE: RUNNING ALL PARTS OF THIS SCRIPT IS RECOMMENDED FOR ALL MySQL
@@ -122,7 +122,7 @@ Thanks for using MySQL!
 Cleaning up...
 ```
 
-* When the database is being created: the script creates a database called *marketplace*. To perfom this action, the script needs MySQL credentials with administrative permission. For this reason, you will see the following lines:
+* **Database Configuration**: the script creates a database called *marketplace*. To perfom this action, the script needs MySQL credentials with administrative permission. For this reason, you will see the following lines:
 
 ```
 'marketplace' database is going to be created. Please introduce your mysql user and password with administration permissions (i.e root user).
@@ -130,7 +130,7 @@ Cleaning up...
 > Password: *******
 ```
 
-* When the authentication system is being configured: WMarket can work with local authentication or using an external IdM. The script will ask you what authentication system do you prefer. If you opt for an external IdM, some configuration details will be required as can be seen in the following example:
+* **Authentication Configuration**: WMarket can work with local authentication or using an external IdM. The script will ask you what authentication system do you prefer. If you opt for an external IdM, some configuration details will be required as can be seen in the following example:
 
 ```
 > Do you want to use OAuth2 to authenticate users? (Y/n): Y
@@ -232,7 +232,7 @@ The first thing that you have to do is to create a new application in the FIWARE
 Once that you have created the application in the FIWARE IdM, you must edit the following configuration files:
 
 1. `WMarket.war/WEB-INF/classes/spring/config/BeanLocations.xml`: replace `<import resource="security.xml" />` by `<import resource="securityOAuth2.xml" />`.
-2. `WMarket.war/WEB-INF/classes/properties/marketplace.properties`:  set up your OAuth2 preferences as can be seen in the following template:
+2. `WMarket.war/WEB-INF/classes/properties/marketplace.properties`:  set up your OAuth2 following the next template:
 
 ```
 # OAuth2
