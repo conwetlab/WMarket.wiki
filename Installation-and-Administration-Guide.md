@@ -22,7 +22,8 @@ The following table contains the minimum resource requirements for running the M
 Operating System Support
 ------------------------
 WMarket has been tested against the following Operating Systems:
-* Ubuntu 12.04 LTS, 14.04 LTS
+* Ubuntu 14.04 LTS
+* CentOS 7
 
 However, you can install WMarket in any machine where you can install an Application Server (such as Tomcat) and a MySQL server. 
 
@@ -42,17 +43,17 @@ Software Installation
 
 ### Installing the Marketplace using scripts
 
-In order to ease the WMarket installation, the script `install.sh` is provided. This script installs all the needed dependencies, configures the WMarket instance (database and preferences) and deploys it in the tomcat server. To use this script execute the command:
+In order to ease the WMarket installation, the script `install.sh` is provided. This script installs all the needed dependencies, configures the WMarket instance (database and preferences) and deploys it in the Tomcat Server. To use this script execute the command:
 
-`
+```
 $ sudo ./install.sh
-`
+```
 
 **Note:** If you use this script you can skip the configuration section; however, it is highly recommended to read it in order to understand the different configuration parameters.
 
 During the execution of the script you will be prompted several times in order to retrieve some information. Specifically:
 
-* When MySQL is being installed: in Debian/Ubuntu systems the MySQL installer automatically ask a password for the creation of the root user. In CentOS systems the script calls the MySQL configuration command in order to create this password. In a CentOS system you will see something similar to the following:
+* When MySQL is being installed: in Debian/Ubuntu systems the MySQL installer automatically ask a password for the creation of the root user. In CentOS systems the script calls the MySQL configuration command in order to create this password so a message similar to the following one will be shown:
 
 ```
 NOTE: RUNNING ALL PARTS OF THIS SCRIPT IS RECOMMENDED FOR ALL MySQL
@@ -64,16 +65,14 @@ you haven't set the root password yet, the password will be blank,
 so you should just press enter here.
 
 Enter current password for root (enter for none): 
-ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
-Enter current password for root (enter for none): 
 OK, successfully used password, moving on...
 
 Setting the root password ensures that nobody can log into the MySQL
 root user without the proper authorisation.
 
 Set root password? [Y/n] y  
-New password: 
-Re-enter new password: 
+New password: *******
+Re-enter new password: *******
 Password updated successfully!
 Reloading privilege tables..
  ... Success!
@@ -131,12 +130,22 @@ Cleaning up...
 > Password: *******
 ```
 
+* When the authentication system is being configured: WMarket can work with local authentication or using an external IdM. The script will ask you what authentication system do you prefer. If you opt for an external IdM, some configuration details will be required as can be seen in the following example:
+
+```
+> Do you want to use OAuth2 to authenticate users? (Y/n): Y
+>> OAuth2 Server: https://account.lab.fiware.org
+>> OAuth2 Key: 7fb34596c9c24b1a949e275ee70a7fcd
+>> OAuth2 Secret: 0fb9d2e87d3f4a9b84b8421e101571a3
+>> WMarket External IP: 130.206.122.47
+```
+
 This script will directly configure some preferences with default values (see the *Configuration* section for more info of the described preferences). Concretely:
 
 * A database called *marketplace* is created.
 * Database connection is configured with the administrative credentials you have provided.
-* A directory for indexes is created and configured in `/opt/marketindex/`
-* The Marketplace is deployed in Tomcat as `WMarket`
+* Authentication system is configured according to your preferences.
+* The Marketplace is deployed in Tomcat as `WMarket`.
 
 ### Manually installing WMarket
 
@@ -145,9 +154,9 @@ This script will directly configure some preferences with default values (see th
 All the mandatory dependencies can be easily installed on a debian based Linux distribution using *apt-get*:
 
 ```
-apt-get install mysql-server mysql-client
-apt-get install openjdk-7-jdk
-apt-get install tomcat7 tomcat7-docs tomcat7-admin
+sudo apt-get install mysql-server mysql-client
+sudo apt-get install openjdk-7-jdk
+sudo apt-get install tomcat7 tomcat7-docs tomcat7-admin
 ```
 
 #### CentOS/RedHat
@@ -179,14 +188,14 @@ In Ubuntu:
 
 ```
 service mysql start
-mysqladmin -u root -p"[MYSQL_ROOT_PWD]" create marketplace
+mysqladmin -u root -p[MYSQL_ROOT_PWD] create marketplace
 ```
 
 In CentOS/RedHat:
 
 ``` 
-sudo /usr/bin/systemctl start mysqld
-mysqladmin -u root -p"[MYSQL_ROOT_PWD]" create marketplace
+sudo systemctl start mysqld
+mysqladmin -u root -p[MYSQL_ROOT_PWD] create marketplace
 ```
 
 ### WMarket Configuration
@@ -210,9 +219,17 @@ WMarket uses a index files to provide better search results. These files must me
 
 #### OAuth2
 
-WMarket uses a local authentication system by default. However, the software is ready to work with the FIWARE Identity Manager. Configuring it is very easy:
+WMarket uses a local authentication system by default. However, the software is ready to work with the FIWARE Identity Manager. The first thing that you have to do is to create a new application in the FIWARE IdM. To do so, go to [https://account.lab.fiware.org/idm/myApplications/create/](https://account.lab.fiware.org/idm/myApplications/create/) and complete all the required fields:
 
-1. Edit the file `WMarket.war/WEB-INF/classes/spring/config/BeansLocation.xml` and replace `<import resource="security.xml" />` by `<import resource="securityOAuth2.xml" />`.
+* Name: _You can choose any name_
+* Description: _You can write any description_
+* URL: `http://[WMARKET_HOST]:[WMARKET_PORT]`
+* Callback URL: `http://[WMARKET_HOST]:[WMARKET_PORT]/WMarket/callback?client_name=FIWAREClient`
+* Roles: In order to allow some users to create stores and descriptions with the user interface, you must create a new role. You can choose any name.
+
+Once that you have created the application in the FIWARE IdM, you must edit the following configuration files:
+
+1. Edit the file `WMarket.war/WEB-INF/classes/spring/config/BeanLocations.xml` and replace `<import resource="security.xml" />` by `<import resource="securityOAuth2.xml" />`.
 2. Edit the file `WMarket.war/WEB-INF/classes/properties/marketplace.properties` and set up your OAuth2 credentials. You can use the following template:
 
 ```
@@ -222,26 +239,29 @@ oauth2.key=[OAUTH2_KEY]
 oauth2.secret=[OAUTH2_SECRET]
 oauth2.callbackURL=http://[WMARKET_SERVER]:[WMARKET_PORT]/WMarket/callback
 oauth2.signOutPath=auth/logout
-oauth2.providerRole=offerings_provider
+oauth2.providerRole=[OFFERING_PROVIDER_ROLE]
 ```
-
-**NOTE:** You are required to create a new application in the FIWARE Identity Manager. To do so, go to [https://account.lab.fiware.org/idm/myApplications/create/](https://account.lab.fiware.org/idm/myApplications/create/) and complete all the required fields:
-
-* Name: _You can choose any name_
-* URL: `http://[WMARKET_HOST]:[WMARKET_PORT]`
-* Callback URL: `http://[WMARKET_HOST]:[WMARKET_PORT]/WMarket/callback?client_name=FIWAREClient`
 
 ### WMarket Deployment
 
 WMarket can now be installed by copying the WAR file into the `webapps` folder of Apache Tomcat. To install it on other Java Application Servers (e.g. JBoss), please refer to their specific application server guidelines.
 
+If you have installed Tomcat using the package manager, the `webapps` folder should be located at:
+* In Ubuntu/Debian: `/var/lib/tomcat7/webapps`
+* In CentOS/Redhat: `/usr/share/tomcat/webapps`
+
 Once that you have copied the WAR file into the `webapps` folder, you can start Tomcat. The way to do it depends on your operative system.
+
+In Ubuntu/Debian:
+
+```
+sudo service tomcat7 start
+```
 
 In CentOS/Redhat:
 
 ```
 sudo systemctl start tomcat
-sudo systemctl enable tomcat
 ```
 
 Sanity check procedures
