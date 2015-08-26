@@ -125,9 +125,9 @@ Cleaning up...
 * **Database Configuration**: the script creates a database called *marketplace*. To perfom this action, the script needs MySQL credentials with administrative permission. For this reason, you will see the following lines:
 
 ```
-'marketplace' database is going to be created. Please introduce your mysql user and password with administration permissions (i.e root user).
-> User: root
-> Password: *******
+> About to create 'marketplace' database. Please, provide MySQL credentials with administrative rights (i.e. root user)
+>> User: root
+>> Password: *******
 ```
 
 * **Authentication Configuration**: WMarket can work with local authentication or using an external IdM. The script will ask you what authentication system do you prefer. If you opt for an external IdM, some configuration details will be required as can be seen in the following example:
