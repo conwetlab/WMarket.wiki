@@ -122,7 +122,7 @@ Thanks for using MySQL!
 Cleaning up...
 ```
 
-* **Database Configuration**: the script creates a database called *marketplace*. To perfom this action, the script needs MySQL credentials with administrative permission. For this reason, you will see the following lines:
+* **Database Configuration**: the script creates a database called `marketplace`. To perfom this action, the script needs MySQL credentials with administrative permission. For this reason, you will see the following lines:
 
 ```
 > About to create 'marketplace' database. Please, provide MySQL credentials with administrative rights (i.e. root user)
@@ -252,7 +252,7 @@ If you have installed Tomcat using the package manager, the `webapps` folder sho
 * In Ubuntu/Debian: `/var/lib/tomcat7/webapps`
 * In CentOS/Redhat: `/usr/share/tomcat/webapps`
 
-Once that you have copied the WAR file into the `webapps` folder, you can start Tomcat. The way to do it depends on your operative system.
+Once that you have copied the WAR file into the `webapps` folder, you can start Tomcat. The way to do it depends on your operating system.
 
 #### Ubuntu/Debian:
 
