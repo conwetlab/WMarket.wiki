@@ -143,7 +143,7 @@ Cleaning up...
 
 This script will directly configure some preferences with default values (see the *Configuration* section for more info of the described preferences). Concretely:
 
-* A database called *marketplace* is created.
+* A database called `marketplace` is created.
 * Database connection is configured with the administrative credentials you have provided.
 * Authentication system is configured according to your preferences.
 * The Marketplace is deployed in Tomcat as `WMarket`.
