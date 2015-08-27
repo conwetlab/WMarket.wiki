@@ -247,11 +247,11 @@ oauth2.providerRole=[OFFERING_PROVIDER_ROLE]
 
 ### WMarket Deployment
 
-WMarket can now be installed by copying the WAR file into the `webapps` folder of Apache Tomcat. To install it on other Java Application Servers (e.g. JBoss), please refer to their specific application server guidelines.
-
-If you have installed Tomcat using the package manager, the `webapps` folder should be located at:
+WMarket can now be installed by copying the WAR file into the `webapps` folder of Apache Tomcat. If you have installed Tomcat using the package manager, the `webapps` folder should be located at:
 * In Ubuntu/Debian: `/var/lib/tomcat7/webapps`
 * In CentOS/Redhat: `/usr/share/tomcat/webapps`
+
+To install it on other Java Application Servers (e.g. JBoss), please refer to their specific application server guidelines.
 
 Once that you have copied the WAR file into the `webapps` folder, you can start Tomcat. The way to do it depends on your operating system.
 
