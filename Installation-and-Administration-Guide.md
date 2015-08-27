@@ -49,7 +49,7 @@ In order to ease the WMarket installation, the script `install.sh` is provided. 
 $ sudo ./install.sh
 ```
 
-**Note:** If you use this script you can skip the configuration section; however, it is highly recommended to read it in order to understand the different configuration parameters.
+**NOTE**: If you use this script you can skip the configuration section; however, it is highly recommended to read it in order to understand the different configuration parameters.
 
 During the execution of the script you will be prompted several times in order to retrieve some information. Specifically:
 
@@ -279,6 +279,8 @@ Although one End to End testing must be associated to the Integration Test, we c
 
 **Step 1: Registering a new user**
 
+**NOTE**: If you have chosen an external authentication system (i.e. FIWARE IdM), you can avoid this step.
+
 Go to `http://[WMARKET_HOST]:[WMARKET_PORT]/WMarket/register` and complete all the fields appropriately. After clicking "Create", a confirmation message should inform you that the user has been created correctly. If you receive an error check that you have complete all the fields in an appropriate way and that you have follow all the instructions given in this guide.
 
 **Step 2: Authenticating your user**
@@ -346,7 +348,7 @@ It should show a message text similar to the following:
 Diagnosis Procedures
 ====================
 
-The Diagnosis Procedures are the first steps that a System Administrator has to take to locate the source of an error in a GE. Once the nature of the error is identified by these tests, the system admin can resort to more concrete and specific testing to pinpoint the exact point of error and a possible solution. Such specific testing is out of the scope of this section. The following sections have to be filled in with the information or an “N/A” (“Not Applicable”) where needed.
+The Diagnosis Procedures are the first steps that a System Administrator has to take to locate the source of an error in a GE. Once the nature of the error is identified by these tests, the system admin can resort to more concrete and specific testing to pinpoint the exact point of error and a possible solution.
 
 Resource availability
 ---------------------
