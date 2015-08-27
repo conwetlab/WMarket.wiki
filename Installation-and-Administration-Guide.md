@@ -251,7 +251,7 @@ WMarket can now be installed by copying the WAR file into the `webapps` folder o
 * In Ubuntu/Debian: `/var/lib/tomcat7/webapps`
 * In CentOS/Redhat: `/usr/share/tomcat/webapps`
 
-To install it on other Java Application Servers (e.g. JBoss), please refer to their specific application server guidelines.
+To install WMarket on other Java Application Servers (e.g. JBoss), please refer to their specific application server guidelines.
 
 Once that you have copied the WAR file into the `webapps` folder, you can start Tomcat. The way to do it depends on your operating system.
 
