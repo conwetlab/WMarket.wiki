@@ -137,6 +137,7 @@ Cleaning up...
 >> OAuth2 Server: [FIWARE_IDM_URL]
 >> OAuth2 Key: [OAUTH2_KEY]
 >> OAuth2 Secret: [OAUTH2_SECRET]
+>> Provider Role: [OAUTH2_PROVIDER_ROLE]
 >> WMarket External IP: [MACHINE_IP]
 ```
 
