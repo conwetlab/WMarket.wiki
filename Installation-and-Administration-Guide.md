@@ -7,11 +7,11 @@ WMarket itself is a Java Web Application, packaged in a WAR file and relys on a 
 
 System Requirements
 ===================
-This section covers the requirements needed to install and use the Marketplace.
+This section covers the requirements needed to install and use WMarket.
 
 Hardware Requirements
 ---------------------
-The following table contains the minimum resource requirements for running the Marketplace:
+The following table contains the minimum resource requirements for running WMarket:
 
 | Resource     | Requirement                                                                              |
 |--------------|------------------------------------------------------------------------------------------|
@@ -31,17 +31,17 @@ However, you can install WMarket in any machine where you can install an Applica
 
 Software Requirements
 ---------------------
-In order to have the Marketplace running, the following software is needed:
+In order to have WMarket running, the following software is needed:
 
 * MySQL Server 5.5
 * Java 1.7.x
 * Application Server, Apache Tomcat 7.x
-* Marketplace Software
+* WMarket Software
 
 Software Installation
 ---------------------
 
-### Installing the Marketplace using scripts
+### Installing WMarket using scripts
 
 In order to ease the WMarket installation, the script `install.sh` is provided. This script installs all the needed dependencies, configures the WMarket instance (database and preferences) and deploys it in the Tomcat Server. To use this script execute the command:
 
@@ -178,7 +178,7 @@ sudo yum -y install tomcat tomcat-webapps tomcat-admin-webapps
 Configuration
 -------------
 
-This section explains how to create the Marketplace database and how to configure the different preferences. Note that if you have used the provided script you can just skip this section. However, it is highly recommended to read it in order to understand the different settings.
+This section explains how to create WMarket database and how to configure the different preferences. Note that if you have used the provided script you can just skip this section. However, it is highly recommended to read it in order to understand the different settings.
 
 ### Database Configuration
 
