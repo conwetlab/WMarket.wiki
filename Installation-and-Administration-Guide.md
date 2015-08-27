@@ -162,7 +162,7 @@ sudo apt-get install tomcat7 tomcat7-docs tomcat7-admin
 
 #### CentOS/RedHat
 
-In a CentOS/RedHat system, all the required dependencies can be installed using *yum*:
+In a CentOS/RedHat system, all the required dependencies can be installed using `yum`:
 
 ```
 # Install MySQL
