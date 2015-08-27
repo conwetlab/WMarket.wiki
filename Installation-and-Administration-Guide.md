@@ -152,7 +152,7 @@ This script will directly configure some preferences with default values (see th
 
 #### Ubuntu/Debian
 
-All the mandatory dependencies can be easily installed on a debian based Linux distribution using *apt-get*:
+All the mandatory dependencies can be easily installed on a debian based Linux distribution using `apt-get`:
 
 ```
 sudo apt-get install mysql-server mysql-client
